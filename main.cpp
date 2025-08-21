@@ -1,18 +1,22 @@
 #include <iostream>
+#include "Rectangle.hpp" // local files we include with quotes
 using namespace std;
 
-void shapeInfo(float w, float h);
+// const reference: don't make a copy of the rectangle, and don't modify it
+void shapeInfo(const Rectangle &r);
 
 int main() {
-    float width_1 = 10, height_1 = 5;
-    float width_2 = 3, height_2 = 4;
-    shapeInfo(width_1, height_1);
-    shapeInfo(width_2, height_2);
+    Rectangle rect1(10, 5);
+    Rectangle rect2(3, 4);
+    Rectangle rect3;
+    shapeInfo(rect1);
+    shapeInfo(rect2);
+    shapeInfo(rect3);
     return 0;
 }
 
-void shapeInfo(float w, float h) {
-    cout << "Rectangle " << w << " x " << h << endl;
-    cout << "Area: " << w * h << endl;
-    cout << "Perimeter: " << w + w + h + h << endl;
+void shapeInfo(const Rectangle &r) {
+    cout << r.toString() << endl;
+    cout << "Area: " << r.getArea() << endl;
+    cout << "Perimeter: " << r.getPerimeter() << endl;
 }
