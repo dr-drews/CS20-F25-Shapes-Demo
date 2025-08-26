@@ -10,16 +10,16 @@ void shapeInfo(const Shape &r);
 
 int main() {
     // Shape myShape; // we CANNOT do this, because Shape is abstract
-    Rectangle rect1(10, 5);
-    Rectangle rect2(3, 4);
-    Rectangle rect3;
-    Square s(4);
-    Circle c(100);
-    shapeInfo(rect1);
-    shapeInfo(rect2);
-    shapeInfo(rect3);
-    shapeInfo(s);
-    shapeInfo(c);
+    Shape* shapes[5]; // array of POINTERS is ok
+    shapes[0] = new Rectangle(10, 5);
+    shapes[1] = new Rectangle(3, 4);
+    shapes[2] = new Rectangle;
+    shapes[3] = new Square(4);
+    shapes[4] = new Circle(100);
+
+    for (Shape *p : shapes) {
+        shapeInfo(*p);
+    }
     return 0;
 }
 
