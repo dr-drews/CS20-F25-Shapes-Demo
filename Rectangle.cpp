@@ -1,9 +1,11 @@
 #include "Rectangle.hpp"
 
-Rectangle::Rectangle(float w, float h) {
+Rectangle::Rectangle(float w, float h) 
+    : width(w), height(h) {
     // (note we don't repeat the default values)
-    width = w;
-    height = h;
+    // the above is the same as below:
+    // width = w;
+    // height = h;
 }
 
 float Rectangle::getArea() const {

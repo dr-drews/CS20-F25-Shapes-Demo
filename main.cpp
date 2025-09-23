@@ -3,6 +3,7 @@
 #include "Square.hpp"
 #include "Shape.hpp"
 #include "Circle.hpp"
+#include "SquareC.hpp"
 using namespace std;
 
 // const reference: don't make a copy of the rectangle, and don't modify it
@@ -18,6 +19,9 @@ int main() {
     Square s(5);
     s.setWidth(10);
     shapeInfo(s);
+
+    SquareC sc(7);
+    shapeInfo(sc);
     
     return 0;
 }
