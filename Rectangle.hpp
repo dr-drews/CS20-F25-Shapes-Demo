@@ -9,6 +9,8 @@ protected: // when inherited, becomes private
     float height;
 public:
     Rectangle(float w = 1, float h = 1); // default values, can be called without them
+    virtual void setWidth(float w);
+    virtual void setHeight(float h);
     virtual float getArea() const override; // const = promising this function won't modify any variables
     virtual float getPerimeter() const override;
     virtual std::string toString() const override;

@@ -14,3 +14,13 @@ std::string Square::toString() const { // only needed "override" in the declarat
     msg += ")";
     return msg;
 }
+
+void Square::setWidth(float w) {
+    width = w;
+    height = w;
+}
+
+void Square::setHeight(float h) {
+    width = h;
+    height = h;
+}

@@ -23,3 +23,11 @@ std::string Rectangle::toString() const {
     msg += ")";
     return msg;
 }
+
+void Rectangle::setWidth(float w) {
+    width = w;
+}
+
+void Rectangle::setHeight(float h) {
+    height = h;
+}

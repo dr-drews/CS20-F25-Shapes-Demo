@@ -8,7 +8,28 @@ using namespace std;
 // const reference: don't make a copy of the rectangle, and don't modify it
 void shapeInfo(const Shape &r);
 
+void oldMain();
+
 int main() {
+    Rectangle r;
+    r.setWidth(10);
+    shapeInfo(r);
+
+    Square s(5);
+    s.setWidth(10);
+    shapeInfo(s);
+    
+    return 0;
+}
+
+void shapeInfo(const Shape &r) {
+    cout << r.toString() << endl;
+    cout << "Area: " << r.getArea() << endl;
+    cout << "Perimeter: " << r.getPerimeter() << endl;
+    cout << endl;
+}
+
+void oldMain() {
     // Shape myShape; // we CANNOT do this, because Shape is abstract
     Shape* shapes[5]; // array of POINTERS is ok
     shapes[0] = new Rectangle(10, 5);
@@ -20,12 +41,4 @@ int main() {
     for (Shape *p : shapes) {
         shapeInfo(*p);
     }
-    return 0;
-}
-
-void shapeInfo(const Shape &r) {
-    cout << r.toString() << endl;
-    cout << "Area: " << r.getArea() << endl;
-    cout << "Perimeter: " << r.getPerimeter() << endl;
-    cout << endl;
 }
